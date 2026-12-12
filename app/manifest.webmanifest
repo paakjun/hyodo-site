@@ -1,0 +1,2 @@
+{"name":"HyoDo 효° Beta","short_name":"HyoDo","description":"부모님 안부 구독 서비스 HyoDo 베타 (학생 프로젝트 데모)","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0D0B0A","theme_color":"#0D0B0A","lang":"ko",
+"icons":[{"src":"../icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"../icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
