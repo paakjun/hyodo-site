@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyoDo 효° · 매일 재는 효도의 온도</title>
+<meta name="description" content="부모님의 일상 변화와 가족의 관심을 연결하는 AI 안부 구독 서비스, HyoDo.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0D0B0A">
+<link rel="canonical" href="https://hyodo.com/">
+<meta property="og:title" content="HyoDo 효° · 매일 재는 효도의 온도">
+<meta property="og:description" content="부모님의 일상 변화와 가족의 관심을 연결하는 AI 안부 구독 서비스 (TMP598 과제용 가상 서비스 콘셉트)">
+<meta property="og:image" content="https://hyodo.com/icon-512.png">
+<meta property="og:url" content="https://hyodo.com/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0D0B0A; --bg2:#151210; --ink:#F3EEEA; --dim:#A89C93; --faint:rgba(243,238,234,.12);
+  --coral:#E0714B; --glow:#D9603B; --sand:#E8A27E; --peach:#F7D2C2;
+  --paper:#F2EDE8; --paper2:#E9E2DB; --pink:#1C1714; --pmute:#6B5F57; --pline:rgba(28,23,20,.12);
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:500}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.12;font-weight:300}
+h2{font-size:clamp(34px,4.8vw,64px)}
+h2 em,h1 em{font-style:normal;color:var(--sand)}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--dim);font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:500;font-size:15px;transition:all .25s}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--sand);color:var(--bg)}
+.btn-ghost{border:1px solid rgba(243,238,234,.35)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.deg{color:var(--coral)}
+
+/* light sections */
+.light{background:var(--paper);color:var(--pink)}
+.light .lead,.light .eyebrow{color:var(--pmute)}
+.light h2 em{color:var(--glow)}
+.light .btn-primary{background:var(--pink);color:var(--paper)}
+.light .btn-primary:hover{background:var(--glow);color:#fff}
+.light .btn-ghost{border-color:rgba(28,23,20,.3)}
+.light .btn-ghost:hover{background:var(--pink);color:var(--paper)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s}
+nav.scrolled{background:rgba(13,11,10,.72);backdrop-filter:blur(18px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo img{height:26px;display:block;filter:invert(1) brightness(1.1)}
+.nav-links{display:flex;gap:36px;font-size:14px;color:var(--dim)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{padding:10px 20px;font-size:13px}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 0 100px;overflow:hidden;
+  background:radial-gradient(ellipse 60% 55% at 72% 55%,rgba(217,96,59,.28),transparent 70%),var(--bg)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(46px,7vw,98px);margin:22px 0 28px}
+.hero .lead{max-width:500px;margin-bottom:40px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.flow{display:flex;gap:14px;align-items:center;margin-top:56px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);flex-wrap:wrap}
+.flow span{padding:0}
+.flow i{font-style:normal;color:var(--coral)}
+.scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.phone-stage{margin-top:40px}}
+
+/* glowing ring + phone */
+.phone-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:620px}
+.ring{position:absolute;width:560px;height:560px;border-radius:50%;
+  background:conic-gradient(from 210deg,rgba(247,210,194,.0),rgba(232,162,126,.85),rgba(217,96,59,1),rgba(247,210,194,.0) 70%);
+  -webkit-mask:radial-gradient(circle,transparent 63%,#000 64%,#000 66%,transparent 67%);mask:radial-gradient(circle,transparent 63%,#000 64%,#000 66%,transparent 67%);
+  filter:blur(.4px);animation:spin 18s linear infinite;opacity:.9}
+.ring-glow{position:absolute;width:520px;height:520px;border-radius:50%;box-shadow:0 0 140px 30px rgba(217,96,59,.22) inset,0 0 120px rgba(217,96,59,.18)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{width:300px;border-radius:48px;background:#1a1614;padding:11px;position:relative;z-index:2;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 120px -30px rgba(0,0,0,.8);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.screen{background:#0F0D0C;border-radius:38px;padding:22px 20px 24px;min-height:590px;position:relative;overflow:hidden;color:var(--ink)}
+.notch{width:92px;height:26px;border-radius:20px;background:#000;margin:-8px auto 16px}
+.s-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
+.s-top b{font-size:20px;color:var(--ink);font-weight:300;letter-spacing:-.02em}
+.s-who{margin-top:18px;font-size:12px;color:var(--dim);letter-spacing:.04em}
+.temp-card{margin-top:12px;border-radius:26px;padding:26px 20px;text-align:center;
+  background:radial-gradient(circle at 50% 0%,rgba(217,96,59,.35),rgba(217,96,59,.05) 70%),#17130F;border:1px solid var(--faint)}
+.temp-card small{color:var(--dim);font-size:11px;letter-spacing:.08em}
+.temp-big{font-size:64px;font-weight:200;letter-spacing:-.05em;color:var(--ink);line-height:1.05;margin:8px 0}
+.temp-card .up{font-size:12px;color:var(--sand)}
+.report{margin-top:12px;background:#17130F;border:1px solid var(--faint);border-radius:20px;padding:16px;font-size:14px;font-weight:300}
+.report small{display:block;color:var(--dim);font-size:11px;margin-bottom:6px;letter-spacing:.06em}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.metric{background:#17130F;border-radius:16px;padding:12px 6px;text-align:center;border:1px solid var(--faint)}
+.metric small{font-size:10px;color:var(--dim);display:block;letter-spacing:.08em}
+.metric b{font-size:16px;font-weight:400}
+.call{margin-top:14px;width:100%;padding:14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;display:flex;justify-content:center;gap:8px}
+.call span{color:var(--glow)}
+.chip{position:absolute;z-index:3;background:rgba(30,25,22,.7);backdrop-filter:blur(14px);border:1px solid var(--faint);border-radius:999px;padding:10px 16px 10px 10px;font-size:13px;display:flex;gap:10px;align-items:center;white-space:nowrap;color:var(--ink)}
+.chip .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(217,96,59,.25);color:var(--sand);font-size:13px}
+.chip.c1{left:calc(50% - 345px);top:150px;animation:float 8s ease-in-out infinite .6s}
+.chip.c2{right:calc(50% - 360px);bottom:110px;animation:float 9s ease-in-out infinite 1.2s}
+@media(max-width:1100px){.chip{display:none}}
+@media(max-width:620px){.ring{width:400px;height:400px}.ring-glow{width:380px;height:380px}}
+
+/* sections */
+section{padding:150px 0}
+.sec-head{max-width:760px;margin-bottom:72px}
+.sec-head h2{margin:18px 0 22px}
+
+/* why now */
+.why{background:var(--bg2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stat{border-top:1px solid var(--faint);padding-top:30px}
+.stat b{font-size:clamp(56px,7vw,104px);font-weight:200;letter-spacing:-.06em;display:block;line-height:1;
+  background:linear-gradient(180deg,#F7D2C2,#E0714B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat p{margin-top:18px;color:var(--dim);font-size:16px;font-weight:300}
+.why-quote{margin-top:100px;font-size:clamp(24px,3vw,40px);font-weight:300;letter-spacing:-.03em;max-width:900px;line-height:1.35}
+.why-quote em{font-style:normal;color:var(--sand)}
+.src{margin-top:48px;font-size:12px;color:#6f645c}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--pline);border-radius:28px;overflow:hidden}
+.step{background:var(--paper);padding:44px 36px 48px;transition:background .3s}
+.step:hover{background:#fff}
+.step .num{font-size:12px;letter-spacing:.2em;color:var(--pmute)}
+.step h3{font-size:28px;margin:22px 0 14px}
+.step p{color:var(--pmute);font-weight:300}
+.step .ico{width:52px;height:52px;border-radius:50%;border:1px solid var(--pline);display:grid;place-items:center;margin-top:28px}
+.step .ico svg{width:24px;height:24px;stroke:var(--glow);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chips-row span{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--pline);color:var(--pmute)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+
+/* temperature */
+.temp-sec{background:radial-gradient(ellipse 50% 60% at 75% 50%,rgba(217,96,59,.22),transparent 70%),var(--bg)}
+.temp-sec h2{font-size:clamp(32px,3.8vw,54px)}
+.temp-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.gauge-box{text-align:center;padding:30px 10px}
+.gauge{position:relative;width:340px;height:200px;margin:0 auto}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge .val{position:absolute;left:0;right:0;bottom:0;font-size:76px;font-weight:200;letter-spacing:-.06em}
+.g-labels{display:flex;justify-content:space-between;width:340px;margin:10px auto 0;font-size:12px;color:var(--dim);letter-spacing:.06em}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+.act{padding:12px 20px;border-radius:999px;border:1px solid rgba(243,238,234,.25);font-size:14px;transition:all .2s}
+.act:hover{background:var(--ink);color:var(--bg)}
+.act span{color:var(--sand);margin-left:6px}
+.act:hover span{color:var(--glow)}
+.toast{height:22px;margin-top:20px;font-size:14px;color:var(--sand);opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+.rules{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--faint)}
+.rule{display:flex;gap:20px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--faint)}
+.rule b{display:block;font-size:18px;font-weight:400}
+.rule p{color:var(--dim);font-size:15px;font-weight:300;margin-top:2px}
+.rule .k{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--coral);color:var(--sand);display:grid;place-items:center;font-size:14px}
+@media(max-width:900px){.temp-grid{grid-template-columns:1fr}}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{padding:34px 28px 38px;border-radius:24px;background:#fff}
+.feat small{font-size:11px;letter-spacing:.2em;color:var(--glow)}
+.feat h3{font-size:22px;margin:14px 0 10px;font-weight:400}
+.feat p{color:var(--pmute);font-size:15px;font-weight:300}
+.diff{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.diff div{padding:36px 30px;border-radius:24px;background:var(--pink);color:var(--ink)}
+.diff b{font-size:24px;display:block;margin-bottom:8px;font-weight:300;color:var(--sand)}
+.diff p{color:var(--dim);font-size:15px;font-weight:300}
+@media(max-width:960px){.feat-grid{grid-template-columns:1fr 1fr}.diff{grid-template-columns:1fr}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+
+/* plans */
+.plans-sec{background:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--bg2);border-radius:26px;padding:36px 28px;border:1px solid var(--faint);display:flex;flex-direction:column;position:relative;transition:border-color .3s,transform .3s}
+.plan:hover{border-color:rgba(232,162,126,.5);transform:translateY(-4px)}
+.plan .tag{font-size:11px;letter-spacing:.2em;color:var(--dim)}
+.plan h3{font-size:24px;margin:10px 0 22px;font-weight:400}
+.price{font-size:44px;font-weight:200;letter-spacing:-.05em}
+.price small{font-size:14px;font-weight:300;color:var(--dim);margin-left:4px;letter-spacing:0}
+.plan .dev{font-size:14px;color:var(--dim);margin:10px 0 26px;min-height:44px;font-weight:300}
+.plan ul{list-style:none;display:grid;gap:12px;font-size:14px;margin-bottom:30px;font-weight:300}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"°";color:var(--coral);font-size:20px;line-height:1}
+.plan .btn{margin-top:auto;justify-content:center;padding:13px}
+.plan.main{background:radial-gradient(circle at 50% 0%,rgba(217,96,59,.35),transparent 65%),#1B1512;border-color:rgba(232,162,126,.45)}
+.badge{position:absolute;top:22px;right:22px;border:1px solid var(--sand);color:var(--sand);font-size:11px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+.soon{display:block;font-size:12px;color:var(--sand);margin-top:6px;letter-spacing:.04em}
+.plan-note{margin-top:36px;font-size:13px;color:#7d7168;text-align:center;font-weight:300}
+@media(max-width:1000px){.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+
+/* b2g */
+.b2g-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.dash{background:#fff;border-radius:28px;padding:30px;box-shadow:0 50px 100px -50px rgba(28,23,20,.35)}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dash-head b{font-size:17px;font-weight:500}
+.dash-head span{font-size:12px;color:var(--pmute)}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;align-items:center;padding:16px 6px;border-top:1px solid var(--pline);font-size:14px;font-weight:300}
+.row.h{font-size:11px;color:var(--pmute);letter-spacing:.12em;border-top:0;font-weight:500}
+.pill{display:inline-block;font-size:12px;font-style:normal;padding:5px 11px;border-radius:999px;font-weight:500}
+.p-hi{background:#FBE2D8;color:#B5452A}.p-md{background:#FFF1DA;color:#8A5A12}.p-ok{background:#E8F1EA;color:#2F6B3F}.p-na{background:#EFEAE6;color:#6B5F57}
+.b2g ul{list-style:none;display:grid;gap:0;margin-top:34px;border-top:1px solid var(--pline)}
+.b2g li{display:flex;gap:16px;font-size:16px;padding:18px 0;border-bottom:1px solid var(--pline);font-weight:300}
+.b2g li b{color:var(--glow);font-weight:400}
+@media(max-width:900px){.b2g-grid{grid-template-columns:1fr}}
+
+/* trust */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trust{padding:38px 32px;border-radius:24px;background:var(--paper2)}
+.trust h3{font-size:22px;margin-bottom:12px;font-weight:400}
+.trust p{color:var(--pmute);font-size:15px;font-weight:300}
+@media(max-width:900px){.trust-grid{grid-template-columns:1fr}}
+
+/* story */
+.story{text-align:center;padding:170px 0;background:radial-gradient(circle at 50% 45%,rgba(217,96,59,.25),transparent 45%),var(--bg)}
+.hanja{font-size:clamp(140px,22vw,280px);font-weight:200;line-height:1;color:var(--ink);font-family:'Noto Serif KR','Apple SD Gothic Neo',serif;text-shadow:0 0 80px rgba(217,96,59,.45)}
+.eq{font-size:clamp(20px,2.4vw,28px);font-weight:300;margin-top:18px;letter-spacing:-.02em}
+.eq span{color:var(--sand)}
+.story p{color:var(--dim);margin-top:14px;font-size:17px;font-weight:300}
+
+/* faq */
+.faq{max-width:860px}
+details{border-top:1px solid var(--pline);padding:26px 4px}
+details:last-child{border-bottom:1px solid var(--pline)}
+summary{list-style:none;cursor:pointer;font-weight:400;font-size:20px;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--glow);font-size:26px;font-weight:200;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--pmute);margin-top:14px;font-size:16px;max-width:720px;font-weight:300}
+
+/* cta */
+.cta{padding:150px 0;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 20% 40%,rgba(217,96,59,.35),transparent 70%),var(--bg)}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.cta h2{font-size:clamp(36px,5vw,68px)}
+.cta .lead{margin-top:22px}
+form{background:rgba(30,25,22,.6);backdrop-filter:blur(20px);border:1px solid var(--faint);border-radius:28px;padding:36px;display:grid;gap:16px}
+label{font-size:12px;letter-spacing:.1em;color:var(--dim);display:grid;gap:8px}
+input,select{font:inherit;font-size:15px;letter-spacing:0;padding:14px 18px;border-radius:14px;border:1px solid var(--faint);background:rgba(13,11,10,.6);color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--sand)}
+form .btn{justify-content:center;margin-top:8px}
+.consent{font-size:12px;color:#7d7168;font-weight:300}
+.thanks{display:none;text-align:center;padding:50px 20px;border:1px solid var(--faint);border-radius:28px}
+.thanks b{font-size:64px;font-weight:200;color:var(--sand);display:block}
+@media(max-width:900px){.cta-grid{grid-template-columns:1fr}}
+
+footer{padding:60px 0 70px;font-size:13px;color:#7d7168;border-top:1px solid var(--faint);font-weight:300}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot img{height:22px;margin-bottom:14px;filter:invert(1);opacity:.85}
+.foot .disc{max-width:560px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--faint);border-radius:999px;font-size:12px}
+.lang button{padding:6px 11px;border-radius:999px;color:var(--dim);letter-spacing:.04em}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.nav-right{display:flex;gap:12px;align-items:center}
+:lang(zh) body,html:lang(zh) body{font-family:'Pretendard Variable','PingFang SC','Microsoft YaHei','Noto Sans SC','Noto Sans CJK SC',sans-serif}
+html:lang(en) h1,html:lang(en) h2{letter-spacing:-.025em}
+@media(max-width:520px){.nav-cta{display:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="HyoDo 홈"><img src="data:image/png;base64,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" alt="hyo°"></a>
+    <div class="nav-links">
+      <a href="#how">작동 방식</a>
+      <a href="#temp">효도 온도</a>
+      <a href="#plans">요금제</a>
+      <a href="#b2g">지자체</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right"><div class="lang" role="group" aria-label="Language"><button data-lang="ko" class="on">KO</button><button data-lang="en">EN</button><button data-lang="zh">中文</button></div><a href="#beta" class="btn btn-primary nav-cta">무료 베타 신청</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow rv">AI 안부 구독 서비스 · HyoDo 孝°</div>
+      <h1 class="rv d1">멀리 있어도,<br>마음의 거리는 <em>가까이</em></h1>
+      <p class="lead rv d2">부모님이 쓰시던 기기를 연결하거나 밴드·워치·링 중에서 고르세요. AI가 부모님의 평소와 다른 변화를 알아차리고, 자녀에게 이해하기 쉬운 안부 리포트로 전해 드립니다.</p>
+      <div class="hero-ctas rv d3">
+        <a href="#beta" class="btn btn-primary">무료 베타 신청하기 →</a>
+        <a href="#how" class="btn btn-ghost">어떻게 작동하나요?</a>
+      </div>
+      <div class="flow rv d3"><span>Wearable Data</span><i>—</i><span>AI Insight</span><i>—</i><span>Family Action</span></div>
+    </div>
+
+    <div class="phone-stage rv d2">
+      <div class="ring-glow"></div><div class="ring"></div>
+      <div class="chip c1"><div class="dot">☾</div>어젯밤 잘 주무셨어요</div>
+      <div class="chip c2"><div class="dot">°</div>효도 온도 +0.8° 따뜻해졌어요</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="s-top"><b>hyo<span class="deg">°</span></b><span>9:41</span></div>
+          <div class="s-who">어머니 · 부산</div>
+          <div class="temp-card">
+            <small>이번 주 효도 온도</small>
+            <div class="temp-big" id="heroTemp">36.5°</div>
+            <div class="up">지난주보다 +0.8° 따뜻해졌어요</div>
+          </div>
+          <div class="report"><small>오늘 아침 한 줄 리포트</small>어젯밤 잘 주무셨고, 걸음은 평소와 비슷해요.</div>
+          <div class="metrics">
+            <div class="metric"><small>걸음</small><b>4,820</b></div>
+            <div class="metric"><small>수면</small><b>7h 10m</b></div>
+            <div class="metric"><small>심박</small><b>68</b></div>
+          </div>
+          <div class="call">📞 전화 드리기 <span>+0.3°</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Why now</div>
+      <h2 class="rv d1">고령화, 디지털, 돌봄 정책이<br>한꺼번에 바뀌었습니다</h2>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b data-count="21.6" data-suffix="%">0%</b><p>2026년 65세 이상 인구 비율.<br>2020년 15.7%에서 빠르게 늘었습니다.</p></div>
+      <div class="stat rv d1"><b data-count="79.2" data-suffix="%">0%</b><p>고령자 인터넷 이용률.<br>디지털 돌봄을 받아들일 준비가 되어 있습니다.</p></div>
+      <div class="stat rv d2"><b>3.27</b><p>2026년 3월 27일,<br>지역사회 통합돌봄이 전국에서 시작됐습니다.</p></div>
+    </div>
+    <p class="why-quote rv">지금 필요한 것은 또 하나의 건강 기기가 아니라,<br><em>이미 있는 기술을 가족 돌봄으로 연결하는 서비스</em>입니다.</p>
+    <p class="src">출처: 국가데이터처 2026 고령자 통계(2026.10.1), 통계청 고령자통계(2020–2025), 보건복지부 통합돌봄</p>
+  </div>
+</section>
+
+<section id="how" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">How it works</div>
+      <h2 class="rv d1">부모님은 차기만 하세요.<br><em>나머지는 HyoDo가</em> 합니다.</h2>
+      <p class="lead rv d2">새로운 앱을 배우실 필요도, 매일 무언가를 입력하실 필요도 없습니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <div class="num">STEP 01</div>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="4"/><path d="M10 8h4M10 12h4"/></svg></div>
+        <h3>기기를 고르거나 연결해요</h3>
+        <p>쓰시던 워치·링·밴드를 그대로 연결하거나, 부모님께 맞는 기기를 골라 받으세요. 처음 설정은 원격으로 도와드립니다.</p>
+        <div class="chips-row"><span>삼성 헬스</span><span>Health Connect</span><span>Apple 건강</span></div>
+      </div>
+      <div class="step rv d1">
+        <div class="num">STEP 02</div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 4-7 5 9"/><circle cx="12" cy="15" r="1"/></svg></div>
+        <h3>AI가 평소와 비교해요</h3>
+        <p>평균이 아니라 부모님 본인의 평소 걸음·수면·심박과 최근 상태를 비교합니다. 변화가 이어질 때만 알려 드려요.</p>
+        <div class="chips-row"><span>개인 기준선</span><span>변화 탐지</span><span>진단 아님</span></div>
+      </div>
+      <div class="step rv d2">
+        <div class="num">STEP 03</div>
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+        <h3>안부로 이어져요</h3>
+        <p>매일 아침 한 줄 리포트를 받고, 버튼 하나로 전화를 드리세요. 형제자매와 함께 보면서 돌봄을 나눌 수 있습니다.</p>
+        <div class="chips-row"><span>한 줄 리포트</span><span>가족 공유</span><span>효도 온도</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="temp-sec" id="temp">
+  <div class="wrap temp-grid">
+    <div>
+      <div class="eyebrow rv">孝道 + 溫度 = 孝°</div>
+      <h2 class="rv d1">마음은 숫자가 아니지만,<br>관심은 <em>쌓일 수 있으니까</em></h2>
+      <p class="lead rv d2" style="margin-top:18px">효도 온도는 부모님의 건강 점수가 아니라 가족이 나눈 관심의 기록입니다. 전화 한 통, 짧은 답장, 주말 방문이 모여 우리 가족의 온도가 됩니다.</p>
+      <div class="rules">
+        <div class="rule rv"><div class="k">↑</div><div><b>관심을 나눌수록 올라가요</b><p>전화 +0.3° · 방문 +1.0° · 안부 답장 +0.2°</p></div></div>
+        <div class="rule rv d1"><div class="k">0</div><div><b>감점은 없어요</b><p>연락하지 못한 날에도 온도는 내려가지 않습니다. 죄책감이 아니라 다음 안부를 권합니다.</p></div></div>
+        <div class="rule rv d2"><div class="k">♡</div><div><b>순위표 대신 가족 온도계</b><p>형제자매가 함께 보는 온도계예요. 누가 더 잘했는지 비교하지 않습니다.</p></div></div>
+      </div>
+    </div>
+    <div class="gauge-box rv d1">
+      <div class="eyebrow">우리 가족 효도 온도 · 직접 눌러 보세요</div>
+      <div class="gauge">
+        <svg viewBox="0 0 280 160" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#F7D2C2"/><stop offset=".6" stop-color="#E8A27E"/><stop offset="1" stop-color="#D9603B"/></linearGradient></defs>
+          <path d="M20 150 A120 120 0 0 1 260 150" fill="none" stroke="rgba(243,238,234,.1)" stroke-width="6" stroke-linecap="round"/>
+          <path id="arc" d="M20 150 A120 120 0 0 1 260 150" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="65 100" style="filter:drop-shadow(0 0 10px rgba(217,96,59,.8))"/>
+        </svg>
+        <div class="val" id="tempVal">36.5°</div>
+      </div>
+      <div class="g-labels"><span>30° 식었어요</span><span>40° 따뜻해요</span></div>
+      <div class="actions">
+        <button class="act" data-add="0.3">📞 전화 드리기<span>+0.3°</span></button>
+        <button class="act" data-add="1.0">🏠 방문하기<span>+1.0°</span></button>
+        <button class="act" data-add="0.2">💬 안부 답장<span>+0.2°</span></button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Features</div>
+      <h2 class="rv d1">건강 정보를 보여 주는 데서 끝나지 않게</h2>
+      <p class="lead rv d2">정보를 확인하는 것을 넘어, 가족이 실제로 안부를 전하도록 설계했습니다.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat rv"><small>DAILY CHECK</small><h3>매일 한 줄 리포트</h3><p>부모님의 하루를 자녀가 읽기 쉬운 한 문장으로 전해 드려요.</p></div>
+      <div class="feat rv d1"><small>CHANGE ALERT</small><h3>변화 알림</h3><p>평소와 다른 변화가 이어질 때 "안부를 확인해 보세요"라고 권합니다.</p></div>
+      <div class="feat rv d2"><small>FAMILY CONNECT</small><h3>가족 연결</h3><p>전화, 방문, 형제자매 간 안부 공유까지 한 앱에서.</p></div>
+      <div class="feat rv d3"><small>DATA STATUS</small><h3>상태 표시</h3><p>미착용·미동기화를 따로 알려 드려서 괜한 걱정을 줄여요.</p></div>
+    </div>
+    <div class="diff">
+      <div class="rv"><b>Multi-device</b><p>어떤 기기를 쓰든 한 앱에서. 기기를 고를 자유를 드립니다.</p></div>
+      <div class="rv d1"><b>Personalized AI</b><p>평균이 아닌, 부모님 본인의 평소와 비교한 변화 분석.</p></div>
+      <div class="rv d2"><b>Family Action</b><p>확인에서 끝나지 않고, 전화와 방문으로 이어지도록.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="plans-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Plans</div>
+      <h2 class="rv d1">기기를 고르고,<br><em>월 9,900원부터</em></h2>
+      <p class="lead rv d2">쓰시던 기기가 있으면 연결만 하세요. 없으면 기기 패키지를 고르시면 기기값은 24개월 구독에 나눠 반영됩니다.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <div class="tag">BYOD</div><h3>내 기기 연결</h3>
+        <div class="price">9,900<small>원/월</small></div>
+        <div class="dev">쓰시던 갤럭시 워치·링·핏, 애플워치 등</div>
+        <ul><li>추가 기기 구매 없음</li><li>AI 안부 리포트</li><li>가족 공유 · 효도 온도</li></ul>
+        <a href="#beta" class="btn btn-ghost">시작하기</a>
+      </div>
+      <div class="plan main rv d1">
+        <div class="badge">RECOMMENDED</div>
+        <div class="tag">MAIN</div><h3>밴드 플랜</h3>
+        <div class="price">19,900<small>원/월</small></div>
+        <div class="dev">가벼운 피트니스 밴드 포함 · 하루 약 663원</div>
+        <ul><li>기기값 24개월 분할 반영</li><li>초기 설정 원격 지원</li><li>AI 안부 리포트 · 가족 공유</li></ul>
+        <a href="#beta" class="btn btn-primary">베타 신청</a>
+      </div>
+      <div class="plan rv d2">
+        <div class="tag">WATCH</div><h3>워치 플랜<span class="soon">2단계 출시</span></h3>
+        <div class="price">34,900<small>원/월</small></div>
+        <div class="dev">스마트워치 포함</div>
+        <ul><li>큰 화면으로 리포트·전화</li><li>낙상 감지·SOS는 기기 기능</li><li>가족 공유 · 효도 온도</li></ul>
+        <a href="#beta" class="btn btn-ghost">알림 받기</a>
+      </div>
+      <div class="plan rv d3">
+        <div class="tag">PREMIUM</div><h3>링 플랜<span class="soon">2단계 출시</span></h3>
+        <div class="price">39,900<small>원/월</small></div>
+        <div class="dev">스마트링 포함</div>
+        <ul><li>잘 때도 편한 착용</li><li>수면 변화 리포트</li><li>가족 공유 · 효도 온도</li></ul>
+        <a href="#beta" class="btn btn-ghost">알림 받기</a>
+      </div>
+    </div>
+    <p class="plan-note">요금과 구성은 출시 전 계획이며 바뀔 수 있습니다. 낙상 감지·SOS는 각 기기 자체 기능으로, 호환 스마트폰과 설정이 필요합니다.</p>
+  </div>
+</section>
+
+<section class="b2g light" id="b2g">
+  <div class="wrap b2g-grid">
+    <div>
+      <div class="eyebrow rv">For local governments</div>
+      <h2 class="rv d1">통합돌봄 현장에는<br>확인 우선순위를</h2>
+      <p class="lead rv d2" style="margin-top:18px">돌봄 대상자 모두에게 매일 전화할 수는 없습니다. HyoDo Care Dashboard는 변화가 이어지는 분을 먼저 보여 드려 담당자가 확인할 순서를 정하도록 돕습니다.</p>
+      <ul>
+        <li class="rv"><b>01</b>대상자 등록·동의부터 기기 배포·설정 교육까지 함께합니다</li>
+        <li class="rv d1"><b>02</b>변화 지속·미착용·미동기화를 구분해 보여 드립니다</li>
+        <li class="rv d2"><b>03</b>상담·방문 이력과 월간 보고를 한 화면에서</li>
+      </ul>
+      <a href="#beta" class="btn btn-ghost rv d3" style="margin-top:30px">시범사업 문의하기</a>
+    </div>
+    <div class="dash rv d1">
+      <div class="dash-head"><b>Care Dashboard</b><span>예시 화면 · 가상 데이터</span></div>
+      <div class="row h"><span>대상자</span><span>상태</span><span>최근 확인</span></div>
+      <div class="row"><span>김○○ 어르신 · 82세</span><span><i class="pill p-hi">확인 권장</i></span><span>3일 전</span></div>
+      <div class="row"><span>이○○ 어르신 · 77세</span><span><i class="pill p-na">미착용</i></span><span>어제</span></div>
+      <div class="row"><span>박○○ 어르신 · 85세</span><span><i class="pill p-md">변화 관찰</i></span><span>오늘</span></div>
+      <div class="row"><span>최○○ 어르신 · 74세</span><span><i class="pill p-ok">평소와 같음</i></span><span>오늘</span></div>
+      <div class="row"><span>정○○ 어르신 · 79세</span><span><i class="pill p-ok">평소와 같음</i></span><span>어제</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" class="light" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">Our promise</div>
+      <h2 class="rv d1">부모님의 정보는 부모님의 것입니다</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust rv"><h3>진단하지 않습니다</h3><p>HyoDo는 의료기기가 아닙니다. 평소와 다른 생활 패턴을 알려 드리고 안부 확인을 권할 뿐, 질병을 판단하지 않습니다. AI는 설명만 하고 판단하지 않습니다.</p></div>
+      <div class="trust rv d1"><h3>부모님 본인이 동의합니다</h3><p>돈은 자녀가 내도 정보의 주인은 부모님입니다. 부모님이 직접 동의하시고, 가족에게 보여 줄 항목도 부모님이 고르십니다.</p></div>
+      <div class="trust rv d2"><h3>꼭 필요한 만큼만</h3><p>안부에 필요한 정보만 모으고, 암호화해 보관하며, 광고나 판매에 쓰지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <div class="hanja rv">孝</div>
+    <div class="eq rv d1">孝 = <span>老</span> 어르신 + <span>子</span> 자녀</div>
+    <p class="rv d2">자녀가 부모님을 업은 모양. 그 마음의 온도를 매일 잽니다.</p>
+  </div>
+</section>
+
+<section id="faq" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow rv">FAQ</div>
+      <h2 class="rv d1">자주 묻는 질문</h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>부모님이 스마트폰을 잘 못 쓰셔도 괜찮나요?</summary><p>네. 부모님은 기기를 차고 계시기만 하면 됩니다. 처음 연결은 원격으로 도와드리고, 리포트는 자녀 앱으로 받습니다. 다만 기기가 부모님 스마트폰과 연결되어 있어야 데이터가 들어옵니다.</p></details>
+      <details><summary>이미 쓰는 스마트워치가 있어요.</summary><p>내 기기 연결 플랜(월 9,900원)으로 그대로 쓰실 수 있습니다. 삼성 헬스, Health Connect, Apple 건강을 통해 연결하는 것을 목표로 하고 있으며, 지원 기기는 베타 기간에 확정합니다.</p></details>
+      <details><summary>알림이 오면 위급한 상황인가요?</summary><p>아닙니다. HyoDo의 알림은 진단이나 응급 신호가 아니라 "평소와 다른 변화가 이어지고 있으니 안부를 확인해 보세요"라는 권유입니다. 응급 상황에는 119에 연락해 주세요. 낙상 감지·SOS는 각 기기 자체 기능입니다.</p></details>
+      <details><summary>효도 온도가 내려가면 어떡하죠?</summary><p>내려가지 않습니다. 효도 온도는 감점 없이 관심을 나눌 때만 올라가는 가족 교류 지표이고, 부모님의 건강 상태와는 별개입니다.</p></details>
+      <details><summary>형제자매와 함께 쓸 수 있나요?</summary><p>네. 가족을 초대해 같은 리포트를 보고, 누가 언제 안부를 전했는지 함께 확인할 수 있습니다. 순위표는 없습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="beta">
+  <div class="wrap cta-grid">
+    <div>
+      <div class="eyebrow rv">Free beta · 50–100가구</div>
+      <h2 class="rv d1">첫 번째 효도 온도를<br>함께 재 보실래요?</h2>
+      <p class="lead rv d2">무료 베타에서 착용 편의, 리포트 품질, 알림 정확도를 함께 확인합니다. 참여해 주신 가족의 의견으로 제품을 다듬습니다.</p>
+    </div>
+    <div class="rv d1">
+      <form id="betaForm" novalidate>
+        <label>이름<input type="text" name="name" placeholder="홍길동" required></label>
+        <label>이메일<input type="email" name="email" placeholder="you@example.com" required></label>
+        <label>부모님이 지금 쓰시는 기기
+          <select name="device"><option>아직 없어요</option><option>갤럭시 워치·링·핏</option><option>애플워치</option><option>기타 밴드</option></select>
+        </label>
+        <label>신청 유형
+          <select name="type"><option>가족 (B2C)</option><option>지자체·돌봄기관 (B2G)</option></select>
+        </label>
+        <p class="consent">이 페이지는 학생 프로젝트 데모라 입력한 정보는 어디에도 전송·저장되지 않습니다.</p>
+        <button class="btn btn-primary" type="submit">무료 베타 신청하기 →</button>
+      </form>
+      <div class="thanks" id="thanks">
+        <b>36.5°</b><h3 style="font-size:26px;margin:10px 0;font-weight:300">신청이 접수되었어요</h3><p style="color:var(--dim)">(데모) 베타가 열리면 가장 먼저 알려 드릴게요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><img src="data:image/png;base64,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" alt="hyo°"><div>매일 재는 효도의 온도, HyoDo 孝°</div></div>
+    <div class="disc">이 웹사이트는 aSSIST × Stony Brook MSTM TMP598 Technology and Entrepreneurship Team 2의 사업계획 과제를 위한 가상 서비스 콘셉트입니다. 실제 서비스가 아니며, 요금·기능·파트너는 모두 계획 및 가정입니다. 삼성 헬스, Health Connect, Apple 건강은 각 회사의 서비스이며 협력 관계를 뜻하지 않습니다.</div>
+  </div>
+</footer>
+
+<script>
+// i18n
+const I18N={"작동 방식": ["How it works", "使用方式"], "효도 온도": ["HyoDo Temperature", "孝道温度"], "요금제": ["Plans", "价格方案"], "지자체": ["For Governments", "面向政府"], "무료 베타 신청": ["Join free beta", "申请免费内测"], "AI 안부 구독 서비스 · HyoDo 孝°": ["AI check-in subscription · HyoDo 孝°", "AI 问候订阅服务 · HyoDo 孝°"], "멀리 있어도,": ["Far apart,", "相隔再远，"], "마음의 거리는": ["but close", "心的距离"], "가까이": ["at heart", "依然很近"], "부모님이 쓰시던 기기를 연결하거나 밴드·워치·링 중에서 고르세요. AI가 부모님의 평소와 다른 변화를 알아차리고, 자녀에게 이해하기 쉬운 안부 리포트로 전해 드립니다.": ["Connect the device your parents already wear, or choose a band, watch or ring. AI notices when something differs from their usual day and sends you a check-in report that's easy to understand.", "连接父母正在使用的设备，或从手环、手表、戒指中选择。AI 会察觉与平时不同的变化，并以易懂的问候报告告诉子女。"], "무료 베타 신청하기 →": ["Join the free beta →", "申请免费内测 →"], "어떻게 작동하나요?": ["How does it work?", "如何运作？"], "어젯밤 잘 주무셨어요": ["Slept well last night", "昨晚睡得很好"], "효도 온도 +0.8° 따뜻해졌어요": ["Family warmth +0.8° this week", "孝道温度 +0.8° 变暖了"], "어머니 · 부산": ["Mom · Busan", "母亲 · 釜山"], "이번 주 효도 온도": ["This week's HyoDo Temperature", "本周孝道温度"], "지난주보다 +0.8° 따뜻해졌어요": ["+0.8° warmer than last week", "比上周温暖了 +0.8°"], "오늘 아침 한 줄 리포트": ["This morning's one-line report", "今早的一句话报告"], "어젯밤 잘 주무셨고, 걸음은 평소와 비슷해요.": ["She slept well last night and walked about as much as usual.", "昨晚睡得很好，步数和平时差不多。"], "걸음": ["Steps", "步数"], "수면": ["Sleep", "睡眠"], "심박": ["Heart rate", "心率"], "📞 전화 드리기": ["📞 Call Mom", "📞 给妈妈打电话"], "고령화, 디지털, 돌봄 정책이": ["Aging, digital and care policy", "老龄化、数字化、照护政策"], "한꺼번에 바뀌었습니다": ["changed all at once", "同时发生了变化"], "2026년 65세 이상 인구 비율.": ["Share of people 65+ in 2026,", "2026 年 65 岁以上人口占比，"], "2020년 15.7%에서 빠르게 늘었습니다.": ["up quickly from 15.7% in 2020.", "较 2020 年的 15.7% 快速上升。"], "고령자 인터넷 이용률.": ["Internet use among older adults.", "老年人互联网使用率，"], "디지털 돌봄을 받아들일 준비가 되어 있습니다.": ["Ready to accept digital care.", "已准备好接受数字化照护。"], "2026년 3월 27일,": ["On March 27, 2026,", "2026 年 3 月 27 日，"], "지역사회 통합돌봄이 전국에서 시작됐습니다.": ["community integrated care launched nationwide in Korea.", "社区整合照护在韩国全国实施。"], "지금 필요한 것은 또 하나의 건강 기기가 아니라,": ["What families need now isn't another health gadget,", "现在需要的不是又一个健康设备，"], "이미 있는 기술을 가족 돌봄으로 연결하는 서비스": ["but a service that turns existing technology into family care", "而是把现有技术连接到家庭照护的服务"], "입니다.": [".", "。"], "출처: 국가데이터처 2026 고령자 통계(2026.10.1), 통계청 고령자통계(2020–2025), 보건복지부 통합돌봄": ["Sources: Statistics Korea, 2026 Statistics on the Aged (2026.10.1) and 2020–2025 editions; Ministry of Health and Welfare", "来源：韩国国家数据处《2026 老年人统计》(2026.10.1)、统计厅老年人统计(2020–2025)、保健福祉部整合照护"], "부모님은 차기만 하세요.": ["Your parents just wear it.", "父母只需戴上即可。"], "나머지는 HyoDo가": ["HyoDo handles", "剩下的"], "합니다.": ["the rest.", "交给 HyoDo。"], "새로운 앱을 배우실 필요도, 매일 무언가를 입력하실 필요도 없습니다.": ["No new app to learn, nothing to type in every day.", "不用学习新应用，也不用每天输入任何内容。"], "기기를 고르거나 연결해요": ["Pick or connect a device", "选择或连接设备"], "쓰시던 워치·링·밴드를 그대로 연결하거나, 부모님께 맞는 기기를 골라 받으세요. 처음 설정은 원격으로 도와드립니다.": ["Connect the watch, ring or band they already use, or choose one that suits them. We help with setup remotely.", "直接连接正在使用的手表、戒指或手环，或选择适合父母的设备。首次设置可远程协助。"], "삼성 헬스": ["Samsung Health", "三星健康"], "Apple 건강": ["Apple Health", "Apple 健康"], "AI가 평소와 비교해요": ["AI compares with their usual", "AI 与平时对比"], "평균이 아니라 부모님 본인의 평소 걸음·수면·심박과 최근 상태를 비교합니다. 변화가 이어질 때만 알려 드려요.": ["Not an average: we compare their own usual steps, sleep and heart rate with recent days, and only alert you when a change persists.", "不是平均值，而是将父母本人平时的步数、睡眠、心率与近期状态对比，只有变化持续时才提醒。"], "개인 기준선": ["Personal baseline", "个人基线"], "변화 탐지": ["Change detection", "变化检测"], "진단 아님": ["Not a diagnosis", "非诊断"], "안부로 이어져요": ["It turns into a check-in", "转化为问候"], "매일 아침 한 줄 리포트를 받고, 버튼 하나로 전화를 드리세요. 형제자매와 함께 보면서 돌봄을 나눌 수 있습니다.": ["Get a one-line report every morning and call with one tap. Share the care with your siblings.", "每天早上收到一句话报告，一键给父母打电话，还能和兄弟姐妹一起分担照护。"], "한 줄 리포트": ["One-line report", "一句话报告"], "가족 공유": ["Family sharing", "家庭共享"], "마음은 숫자가 아니지만,": ["Love isn't a number,", "心意无法用数字衡量，"], "관심은": ["but care", "但关心"], "쌓일 수 있으니까": ["can add up", "可以累积"], "효도 온도는 부모님의 건강 점수가 아니라 가족이 나눈 관심의 기록입니다. 전화 한 통, 짧은 답장, 주말 방문이 모여 우리 가족의 온도가 됩니다.": ["HyoDo Temperature isn't a health score. It's a record of the care your family shares. Every call, short reply and weekend visit warms your family's temperature.", "孝道温度不是父母的健康分数，而是家人分享关心的记录。一通电话、一句回复、一次周末探望，都会让家庭温度上升。"], "관심을 나눌수록 올라가요": ["It rises as you reach out", "越关心越温暖"], "전화 +0.3° · 방문 +1.0° · 안부 답장 +0.2°": ["Call +0.3° · Visit +1.0° · Reply +0.2°", "电话 +0.3° · 探望 +1.0° · 回复 +0.2°"], "감점은 없어요": ["It never goes down", "不会扣分"], "연락하지 못한 날에도 온도는 내려가지 않습니다. 죄책감이 아니라 다음 안부를 권합니다.": ["Even on days you couldn't call, the temperature stays. No guilt, just a gentle nudge for next time.", "即使没能联系的日子，温度也不会下降。不制造愧疚，只温柔地提醒下一次问候。"], "순위표 대신 가족 온도계": ["A family thermometer, not a leaderboard", "家庭温度计，而非排行榜"], "형제자매가 함께 보는 온도계예요. 누가 더 잘했는지 비교하지 않습니다.": ["Siblings share one thermometer. Nobody is ranked.", "兄弟姐妹共同查看一个温度计，不做比较。"], "우리 가족 효도 온도 · 직접 눌러 보세요": ["Our family's HyoDo Temperature · Try it", "我们家的孝道温度 · 试着点一下"], "30° 식었어요": ["30° Cooling", "30° 变冷了"], "40° 따뜻해요": ["40° Warm", "40° 很温暖"], "🏠 방문하기": ["🏠 Visit", "🏠 去探望"], "💬 안부 답장": ["💬 Reply", "💬 回复问候"], "건강 정보를 보여 주는 데서 끝나지 않게": ["Beyond showing health data", "不止于展示健康数据"], "정보를 확인하는 것을 넘어, 가족이 실제로 안부를 전하도록 설계했습니다.": ["We designed it so families actually reach out, not just look at numbers.", "我们的设计让家人真正去问候，而不只是看数字。"], "매일 한 줄 리포트": ["Daily one-line report", "每日一句话报告"], "부모님의 하루를 자녀가 읽기 쉬운 한 문장으로 전해 드려요.": ["Your parent's day in one sentence anyone can read.", "用一句易懂的话告诉你父母的一天。"], "변화 알림": ["Change alert", "变化提醒"], "평소와 다른 변화가 이어질 때 \"안부를 확인해 보세요\"라고 권합니다.": ["When a change from their usual persists, we suggest: \"Why not check in?\"", "当与平时不同的变化持续时，建议您\"去问候一下吧\"。"], "가족 연결": ["Family connect", "家人连接"], "전화, 방문, 형제자매 간 안부 공유까지 한 앱에서.": ["Calls, visits and sibling updates in one app.", "电话、探望、兄弟姐妹间的问候共享，一个应用搞定。"], "상태 표시": ["Data status", "状态显示"], "미착용·미동기화를 따로 알려 드려서 괜한 걱정을 줄여요.": ["We flag when the device isn't worn or synced, so you don't worry for nothing.", "单独提示未佩戴或未同步，减少不必要的担心。"], "어떤 기기를 쓰든 한 앱에서. 기기를 고를 자유를 드립니다.": ["Whatever device they use, one app. Freedom to choose.", "无论使用什么设备，都在一个应用里。给您选择的自由。"], "평균이 아닌, 부모님 본인의 평소와 비교한 변화 분석.": ["Change analysis against their own usual, not an average.", "不是平均值，而是与父母本人平时相比的变化分析。"], "확인에서 끝나지 않고, 전화와 방문으로 이어지도록.": ["Not just checking, but calling and visiting.", "不止于查看，而是延伸到电话和探望。"], "기기를 고르고,": ["Choose a device,", "选择设备，"], "월 9,900원부터": ["from ₩9,900 a month", "每月 ₩9,900 起"], "쓰시던 기기가 있으면 연결만 하세요. 없으면 기기 패키지를 고르시면 기기값은 24개월 구독에 나눠 반영됩니다.": ["Already have a device? Just connect it. Otherwise pick a package and the device cost is spread across a 24-month subscription.", "已有设备只需连接。没有的话选择设备套餐，设备费用分摊到 24 个月的订阅中。"], "내 기기 연결": ["Bring your device", "连接我的设备"], "원/월": ["KRW / mo", "韩元/月"], "쓰시던 갤럭시 워치·링·핏, 애플워치 등": ["Galaxy Watch, Ring or Fit, Apple Watch and more", "Galaxy Watch、Ring、Fit，Apple Watch 等"], "추가 기기 구매 없음": ["No extra device to buy", "无需额外购买设备"], "AI 안부 리포트": ["AI check-in report", "AI 问候报告"], "가족 공유 · 효도 온도": ["Family sharing · HyoDo Temperature", "家庭共享 · 孝道温度"], "시작하기": ["Get started", "开始使用"], "밴드 플랜": ["Band plan", "手环方案"], "가벼운 피트니스 밴드 포함 · 하루 약 663원": ["Light fitness band included · about ₩663 a day", "含轻便健身手环 · 每天约 ₩663"], "기기값 24개월 분할 반영": ["Device cost spread over 24 months", "设备费用分 24 个月计入"], "초기 설정 원격 지원": ["Remote setup support", "远程初始设置支持"], "AI 안부 리포트 · 가족 공유": ["AI check-in report · Family sharing", "AI 问候报告 · 家庭共享"], "베타 신청": ["Join beta", "申请内测"], "워치 플랜": ["Watch plan", "手表方案"], "2단계 출시": ["Phase 2 launch", "第二阶段上线"], "스마트워치 포함": ["Smartwatch included", "含智能手表"], "큰 화면으로 리포트·전화": ["Reports and calls on a bigger screen", "大屏幕查看报告、打电话"], "낙상 감지·SOS는 기기 기능": ["Fall detection and SOS are device features", "跌倒检测和 SOS 为设备自带功能"], "알림 받기": ["Notify me", "上线通知我"], "링 플랜": ["Ring plan", "戒指方案"], "스마트링 포함": ["Smart ring included", "含智能戒指"], "잘 때도 편한 착용": ["Comfortable even while sleeping", "睡觉时也舒适"], "수면 변화 리포트": ["Sleep change report", "睡眠变化报告"], "요금과 구성은 출시 전 계획이며 바뀔 수 있습니다. 낙상 감지·SOS는 각 기기 자체 기능으로, 호환 스마트폰과 설정이 필요합니다.": ["Prices and plans are pre-launch plans and may change. Fall detection and SOS are built-in device features and need a compatible smartphone and setup.", "价格和方案为上线前计划，可能会变动。跌倒检测和 SOS 为各设备自带功能，需要兼容的智能手机和设置。"], "통합돌봄 현장에는": ["In community care,", "在社区照护现场，"], "확인 우선순위를": ["know who to check first", "优先知道该先确认谁"], "돌봄 대상자 모두에게 매일 전화할 수는 없습니다. HyoDo Care Dashboard는 변화가 이어지는 분을 먼저 보여 드려 담당자가 확인할 순서를 정하도록 돕습니다.": ["Care workers can't call everyone every day. HyoDo Care Dashboard shows people with persistent changes first, so staff can decide who to check in on.", "照护人员无法每天给所有人打电话。HyoDo Care Dashboard 会优先显示变化持续的对象，帮助工作人员决定确认顺序。"], "대상자 등록·동의부터 기기 배포·설정 교육까지 함께합니다": ["We support enrollment, consent, device rollout and setup training", "从对象登记、同意到设备发放、设置培训，全程协助"], "변화 지속·미착용·미동기화를 구분해 보여 드립니다": ["Persistent change, not worn and not synced are shown separately", "分别显示变化持续、未佩戴、未同步"], "상담·방문 이력과 월간 보고를 한 화면에서": ["Counseling and visit history plus monthly reports on one screen", "咨询与探访记录、月度报告，一个画面查看"], "시범사업 문의하기": ["Ask about a pilot", "咨询试点项目"], "예시 화면 · 가상 데이터": ["Sample screen · fictional data", "示例画面 · 虚拟数据"], "대상자": ["Person", "对象"], "상태": ["Status", "状态"], "최근 확인": ["Last check", "最近确认"], "김○○ 어르신 · 82세": ["Mr. Kim · 82", "金○○ 老人 · 82 岁"], "확인 권장": ["Check suggested", "建议确认"], "3일 전": ["3 days ago", "3 天前"], "이○○ 어르신 · 77세": ["Ms. Lee · 77", "李○○ 老人 · 77 岁"], "미착용": ["Not worn", "未佩戴"], "어제": ["Yesterday", "昨天"], "박○○ 어르신 · 85세": ["Mr. Park · 85", "朴○○ 老人 · 85 岁"], "변화 관찰": ["Watching change", "观察变化"], "오늘": ["Today", "今天"], "최○○ 어르신 · 74세": ["Ms. Choi · 74", "崔○○ 老人 · 74 岁"], "평소와 같음": ["As usual", "与平时相同"], "정○○ 어르신 · 79세": ["Mr. Jung · 79", "郑○○ 老人 · 79 岁"], "부모님의 정보는 부모님의 것입니다": ["Your parents' data belongs to your parents", "父母的信息属于父母"], "진단하지 않습니다": ["We don't diagnose", "我们不做诊断"], "HyoDo는 의료기기가 아닙니다. 평소와 다른 생활 패턴을 알려 드리고 안부 확인을 권할 뿐, 질병을 판단하지 않습니다. AI는 설명만 하고 판단하지 않습니다.": ["HyoDo is not a medical device. It points out changes in daily patterns and suggests a check-in; it never judges illness. The AI explains, it doesn't decide.", "HyoDo 不是医疗器械。它只提示日常生活模式的变化并建议问候，不判断疾病。AI 只做说明，不做判断。"], "부모님 본인이 동의합니다": ["Parents give their own consent", "由父母本人同意"], "돈은 자녀가 내도 정보의 주인은 부모님입니다. 부모님이 직접 동의하시고, 가족에게 보여 줄 항목도 부모님이 고르십니다.": ["Children may pay, but parents own their data. Parents consent themselves and choose what family members can see.", "即使由子女付费，信息的主人仍是父母。父母本人同意，并由父母选择向家人展示的项目。"], "꼭 필요한 만큼만": ["Only what's needed", "只收集必要信息"], "안부에 필요한 정보만 모으고, 암호화해 보관하며, 광고나 판매에 쓰지 않습니다.": ["We collect only what a check-in needs, encrypt it, and never use it for ads or sell it.", "只收集问候所需的信息，加密保存，绝不用于广告或出售。"], "어르신 +": ["elder +", "老人 +"], "자녀": ["child", "子女"], "자녀가 부모님을 업은 모양. 그 마음의 온도를 매일 잽니다.": ["A child carrying a parent on their back. We measure the warmth of that heart every day.", "子女背着父母的样子。我们每天测量那份心意的温度。"], "자주 묻는 질문": ["Frequently asked questions", "常见问题"], "부모님이 스마트폰을 잘 못 쓰셔도 괜찮나요?": ["What if my parents aren't good with smartphones?", "父母不太会用智能手机也可以吗？"], "네. 부모님은 기기를 차고 계시기만 하면 됩니다. 처음 연결은 원격으로 도와드리고, 리포트는 자녀 앱으로 받습니다. 다만 기기가 부모님 스마트폰과 연결되어 있어야 데이터가 들어옵니다.": ["That's fine. They only need to wear the device. We help with the first connection remotely, and reports go to your app. The device does need to stay paired with their phone for data to arrive.", "可以。父母只需戴着设备。首次连接可远程协助，报告由子女的应用接收。不过设备需要与父母的手机保持连接才能收到数据。"], "이미 쓰는 스마트워치가 있어요.": ["They already have a smartwatch.", "父母已经有智能手表了。"], "내 기기 연결 플랜(월 9,900원)으로 그대로 쓰실 수 있습니다. 삼성 헬스, Health Connect, Apple 건강을 통해 연결하는 것을 목표로 하고 있으며, 지원 기기는 베타 기간에 확정합니다.": ["Use the Bring-your-device plan (₩9,900/mo). We aim to connect via Samsung Health, Health Connect and Apple Health; supported devices will be confirmed during the beta.", "可以使用\"连接我的设备\"方案(每月 ₩9,900)。我们计划通过三星健康、Health Connect、Apple 健康连接，支持的设备将在内测期间确定。"], "알림이 오면 위급한 상황인가요?": ["Does an alert mean an emergency?", "收到提醒就是紧急情况吗？"], "아닙니다. HyoDo의 알림은 진단이나 응급 신호가 아니라 \"평소와 다른 변화가 이어지고 있으니 안부를 확인해 보세요\"라는 권유입니다. 응급 상황에는 119에 연락해 주세요. 낙상 감지·SOS는 각 기기 자체 기능입니다.": ["No. HyoDo alerts are not a diagnosis or an emergency signal, just a suggestion: \"a change from the usual is continuing, why not check in?\" In an emergency, call 119. Fall detection and SOS are device features.", "不是。HyoDo 的提醒不是诊断或紧急信号，而是\"与平时不同的变化正在持续，去问候一下吧\"的建议。紧急情况请拨打 119。跌倒检测和 SOS 为设备自带功能。"], "효도 온도가 내려가면 어떡하죠?": ["What if our temperature drops?", "孝道温度会下降吗？"], "내려가지 않습니다. 효도 온도는 감점 없이 관심을 나눌 때만 올라가는 가족 교류 지표이고, 부모님의 건강 상태와는 별개입니다.": ["It doesn't. HyoDo Temperature only rises when you share care, with no penalties, and it is separate from your parents' health.", "不会。孝道温度只在分享关心时上升、不扣分，是家庭交流指标，与父母的健康状态无关。"], "형제자매와 함께 쓸 수 있나요?": ["Can siblings use it together?", "兄弟姐妹可以一起使用吗？"], "네. 가족을 초대해 같은 리포트를 보고, 누가 언제 안부를 전했는지 함께 확인할 수 있습니다. 순위표는 없습니다.": ["Yes. Invite family to see the same report and who checked in when. There's no leaderboard.", "可以。邀请家人一起查看同一份报告，以及谁在什么时候问候过。没有排行榜。"], "Free beta · 50–100가구": ["Free beta · 50–100 families", "免费内测 · 50–100 户"], "첫 번째 효도 온도를": ["Shall we take your family's", "要不要一起测量"], "함께 재 보실래요?": ["first temperature together?", "第一次孝道温度？"], "무료 베타에서 착용 편의, 리포트 품질, 알림 정확도를 함께 확인합니다. 참여해 주신 가족의 의견으로 제품을 다듬습니다.": ["In the free beta we test comfort, report quality and alert accuracy together. Your family's feedback shapes the product.", "在免费内测中，我们将一起确认佩戴舒适度、报告质量和提醒准确度。您家人的意见将帮助我们完善产品。"], "이름": ["Name", "姓名"], "이메일": ["Email", "电子邮箱"], "부모님이 지금 쓰시는 기기": ["Device your parents use now", "父母现在使用的设备"], "아직 없어요": ["None yet", "还没有"], "갤럭시 워치·링·핏": ["Galaxy Watch, Ring or Fit", "Galaxy Watch、Ring、Fit"], "애플워치": ["Apple Watch", "Apple Watch"], "기타 밴드": ["Other band", "其他手环"], "신청 유형": ["Applying as", "申请类型"], "가족 (B2C)": ["Family (B2C)", "家庭 (B2C)"], "지자체·돌봄기관 (B2G)": ["Local government or care provider (B2G)", "地方政府·照护机构 (B2G)"], "이 페이지는 학생 프로젝트 데모라 입력한 정보는 어디에도 전송·저장되지 않습니다.": ["This is a student project demo: nothing you enter is sent or stored.", "本页面为学生项目演示，输入的信息不会被发送或保存。"], "신청이 접수되었어요": ["You're on the list", "申请已收到"], "(데모) 베타가 열리면 가장 먼저 알려 드릴게요.": ["(Demo) We'll let you know first when the beta opens.", "(演示) 内测开放时会第一时间通知您。"], "매일 재는 효도의 온도, HyoDo 孝°": ["Measuring the warmth of filial love every day, HyoDo 孝°", "每天测量孝道的温度，HyoDo 孝°"], "이 웹사이트는 aSSIST × Stony Brook MSTM TMP598 Technology and Entrepreneurship Team 2의 사업계획 과제를 위한 가상 서비스 콘셉트입니다. 실제 서비스가 아니며, 요금·기능·파트너는 모두 계획 및 가정입니다. 삼성 헬스, Health Connect, Apple 건강은 각 회사의 서비스이며 협력 관계를 뜻하지 않습니다.": ["This website is a fictional service concept for a business plan assignment by Team 2, TMP598 Technology and Entrepreneurship, aSSIST × Stony Brook MSTM. It is not a real service; prices, features and partners are all plans and assumptions. Samsung Health, Health Connect and Apple Health belong to their respective companies and no partnership is implied.", "本网站是 aSSIST × Stony Brook MSTM TMP598 Technology and Entrepreneurship Team 2 商业计划作业的虚拟服务概念，并非真实服务，价格、功能和合作伙伴均为计划与假设。三星健康、Health Connect、Apple 健康分别属于各自公司，不代表合作关系。"]};
+const META={ko:{title:"HyoDo 효° · 매일 재는 효도의 온도",ph:["홍길동","you@example.com"],toast:{"0.3":"전화 한 통으로 온도가 올랐어요","1.0":"방문으로 온도가 크게 올랐어요","0.2":"짧은 답장도 따뜻해요",max:"더할 나위 없이 따뜻한 가족이에요 °"}},
+ en:{title:"HyoDo · Measuring the warmth of family care",ph:["Jane Doe","you@example.com"],toast:{"0.3":"One call warmed things up","1.0":"A visit made it much warmer","0.2":"Even a short reply is warm",max:"Couldn't be a warmer family °"}},
+ zh:{title:"HyoDo 孝° · 每天测量孝道的温度",ph:["张三","you@example.com"],toast:{"0.3":"一通电话，温度上升了","1.0":"一次探望，温度大幅上升","0.2":"简短的回复也很温暖",max:"再温暖不过的家庭 °"}}};
+const nodes=[];
+(function walk(n){for(const c of n.childNodes){if(c.nodeType===3){const t=c.nodeValue.trim();if(I18N[t])nodes.push([c,t,c.nodeValue])}else if(c.nodeType===1&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE')walk(c)}})(document.body);
+let LANG='ko';
+function setLang(l){
+  LANG=l;document.documentElement.lang=l==='zh'?'zh-CN':l;
+  for(const [n,ko,orig] of nodes){const tr=l==='ko'?ko:I18N[ko][l==='en'?0:1];n.nodeValue=orig.replace(ko,tr)}
+  document.title=META[l].title;
+  const ins=document.querySelectorAll('#betaForm input');ins[0].placeholder=META[l].ph[0];ins[1].placeholder=META[l].ph[1];
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('hyodo-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let initLang=new URLSearchParams(location.search).get('lang');
+if(!initLang){try{initLang=localStorage.getItem('hyodo-lang')}catch(e){}}
+if(initLang&&META[initLang])setLang(initLang);
+
+// nav shadow
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; co.unobserve(e.target);
+  const el=e.target,to=parseFloat(el.dataset.count),suf=el.dataset.suffix||'',t0=performance.now(),dur=1400;
+  (function tick(t){const p=Math.min((t-t0)/dur,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(1)+suf;if(p<1)requestAnimationFrame(tick)})(t0);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// temperature
+let temp=36.5;
+const val=document.getElementById('tempVal'),arc=document.getElementById('arc'),toast=document.getElementById('toast'),hero=document.getElementById('heroTemp');
+
+function render(from,to){
+  const t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/600,1),v=from+(to-from)*(1-Math.pow(1-p,3));
+    val.textContent=v.toFixed(1)+'°';hero.textContent=v.toFixed(1)+'°';
+    arc.setAttribute('stroke-dasharray',Math.max(2,Math.min(100,(v-30)*10)).toFixed(1)+' 100');
+    if(p<1)requestAnimationFrame(tick)})(t0);
+}
+let tt;
+document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',()=>{
+  const add=parseFloat(b.dataset.add),prev=temp;temp=Math.min(40,+(temp+add).toFixed(1));render(prev,temp);
+  toast.textContent=temp>=40?META[LANG].toast.max:META[LANG].toast[b.dataset.add]+` (+${add.toFixed(1)}°)`;
+  toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200);
+}));
+
+// beta form (demo only, nothing is sent)
+document.getElementById('betaForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  for(const i of f.querySelectorAll('input')){if(!i.checkValidity()){i.focus();i.style.borderColor='#D9603B';return}}
+  f.style.display='none';document.getElementById('thanks').style.display='block';
+});
+</script>
+</body>
+</html>
